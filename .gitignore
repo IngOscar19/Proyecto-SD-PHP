@@ -1,0 +1,25 @@
+# --- Dependencias (Composer) ---
+# Nunca subas la carpeta vendor, se instala con 'composer install' en el servidor
+/vendor/
+
+# --- Archivos del Sistema Operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Logs y Errores ---
+# Si PHP genera archivos de log locales
+error_log
+*.log
+
+# --- IDEs y Editores (Configuraciones de tu PC) ---
+.idea/
+.vscode/
+*.sublime-workspace
+*.swp
+postgres-data/
+
+# --- Archivos PHP ---
+.AuthModel.php
+.AuthController.php
+.AuthService.php

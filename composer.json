@@ -1,0 +1,21 @@
+{
+    "name": "migue/php",
+    "type": "project",
+    "require": {
+        "lcobucci/jwt": "^5.6",
+        "ramsey/uuid": "^4.9",
+        "lcobucci/clock": "^3.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\":"app/",
+            "Config\\":"config/"
+        }
+    },
+    "authors": [
+        {
+            "name": "",
+            "email": "l.eiro040919@itses.edu.mx"
+        }
+    ]
+}

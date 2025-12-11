@@ -1,0 +1,39 @@
+CREATE DATABASE db_propiedades;
+
+\c db_propiedades
+
+CREATE TABLE IF NOT EXISTS propiedades (
+    id CHAR(36) PRIMARY KEY,
+    tipo_propiedad VARCHAR(50) NOT NULL,
+    direccion VARCHAR(200) NOT NULL,
+    ciudad VARCHAR(100) NOT NULL,
+    codigo_postal VARCHAR(10),
+    precio DECIMAL(12,2) NOT NULL,
+    metros_cuadrados DECIMAL(8,2),
+    habitaciones INTEGER,
+    banos INTEGER, 
+    disponible BOOLEAN DEFAULT TRUE,
+    usuario_registro CHAR(36) NOT NULL,
+    usuario_nombre VARCHAR(150),
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. Trigger para actualizar la fecha (Esto siempre es necesario)
+CREATE OR REPLACE FUNCTION update_updated_at_column()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.fecha_actualizacion = NOW();
+    RETURN NEW;
+END;
+$$ language 'plpgsql';
+
+DROP TRIGGER IF EXISTS update_propiedades_modtime ON propiedades;
+
+CREATE TRIGGER update_propiedades_modtime 
+BEFORE UPDATE ON propiedades 
+FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+
+INSERT INTO public.propiedades (id, tipo_propiedad, direccion, ciudad, codigo_postal, precio, metros_cuadrados, habitaciones, banos, disponible, usuario_registro, fecha_creacion, fecha_actualizacion, usuario_nombre) VALUES ('a167e4c7-c523-487a-b05e-eb47ab6af6f5', 'Departamento', 'Av Principal 777', 'San Miguel de Allende', '37770', 2500000.00, 50.00, 2, 2, true, '984daa2e-06b2-4e31-8ee3-19171b57b32a', '2025-12-11 01:12:24.040199', '2025-12-11 03:39:42.10307', NULL);
+INSERT INTO public.propiedades (id, tipo_propiedad, direccion, ciudad, codigo_postal, precio, metros_cuadrados, habitaciones, banos, disponible, usuario_registro, fecha_creacion, fecha_actualizacion, usuario_nombre) VALUES ('b0856dbf-ccc6-4b3e-a807-bd68d406de95', 'Casa', 'Av. Constituyentes 456', 'San Miguel de Allende', '37765', 3000000.00, 100.00, 4, 3, true, '984daa2e-06b2-4e31-8ee3-19171b57b32a', '2025-12-11 02:51:17.330464', '2025-12-11 04:07:11.727256', 'Oscar Romero');
